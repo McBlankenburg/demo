@@ -1,0 +1,13 @@
+curl -fsSL "https://github.com/loft-sh/devspace/releases/latest/download/devspace-linux-amd64" -o /tmp/devspace
+sudo install -m 0755 /tmp/devspace /usr/local/bin/devspace
+devspace version
+
+devspace init
+
+devspace dev
+
+devspace run start
+
+
+
+minikube start --memory=4096 --cpus=4
