@@ -10,7 +10,7 @@ public class DemoApplication {
 
     @GetMapping("/")
     public String hello() {
-        return "Hello from Skaffold + Minikube 🚀 5";
+        return "Hello from Skaffold + Minikube 🚀 123";
     }
 
     public static void main(String[] args) {
