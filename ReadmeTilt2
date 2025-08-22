@@ -1,0 +1,3 @@
+# 4) Kiedy nie ciągnąć z GHCR
+# Na dev ustaw w Deployment:
+# imagePullPolicy: IfNotPresent

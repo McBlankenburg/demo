@@ -15,3 +15,6 @@ k8s_resource('demo', port_forwards=8080)
 # sudo dnf install tilt
 # tilt up
 # http://localhost:10350/
+
+
+

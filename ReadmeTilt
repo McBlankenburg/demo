@@ -1,0 +1,19 @@
+k8s_context('minikube')
+
+# budujemy obraz “raz”, a przy zmianach tylko podmieniamy JAR
+custom_build(
+    'ghcr.io/mcblankenburg/demo',
+    ['./scripts/build-image.sh', '{target}'],   # patrz skrypt niżej
+    deps=['pom.xml', 'src']                     # co ma triggerować rebuild/podmianę
+)
+
+k8s_yaml(['k8s/deployment.yaml', 'k8s/service.yaml'])
+
+k8s_resource('demo',
+    port_forwards=8080,
+    live_update=[
+        sync('target/*-SNAPSHOT.jar', '/app/app.jar'),
+        restart_container(),  # eleganckie przeładowanie appki
+    ]
+)
+
